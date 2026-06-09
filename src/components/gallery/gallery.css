@@ -1,0 +1,308 @@
+/* === Section Title and Filters === */
+.gallery__filters {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.5rem;
+  border: none;
+  background-color: #e0e0e0;
+  border-radius: 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.filter-btn:hover {
+  background-color: #c5c5c5;
+}
+
+.filter-btn.active {
+  background-color: #05438e;
+  color: white;
+}
+
+/* === Full-width Section Reset === */
+.gallery.section {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* === Flexbox Layout for Cards (Centered) === */
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0 2rem; /* ✅ Padding on right and left */
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* === Card Styles === */
+.gallery-card {
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative; /* ✅ Required for absolute overlay */
+
+  flex: 1 1 calc(20% - 1.5rem); /* 5 columns on large screens */
+  max-width: calc(20% - 1.5rem);
+}
+
+.gallery-card img {
+  width: 100%;
+  aspect-ratio: 1/1; /* ✅ Force uniform square aspect ratio */
+  object-fit: cover; /* ✅ Fill the square completely (no whitespaces) */
+  object-position: left top; /* ✅ Align crop to left so dashboards show sidebar */
+  display: block;
+}
+
+.gallery__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(5, 67, 142, 0.9); /* ✅ Use brand blue with opacity */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  opacity: 0; /* ✅ Hide by default */
+  transition: opacity 0.3s ease;
+  text-align: center;
+}
+
+.gallery-card:hover .gallery__overlay {
+  opacity: 1; /* ✅ Show on hover */
+}
+
+.gallery__overlay-title {
+  color: #fff;
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.gallery-card:hover .gallery__overlay-title {
+  transform: translateY(0);
+}
+
+.gallery__overlay-link {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1.25rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  border: 1px solid #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: 0.3s;
+}
+
+.gallery__overlay-link:hover {
+  background-color: #fff;
+  color: #05438e;
+}
+
+.gallery__overlay-tag {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* === Responsive Columns === */
+@media screen and (max-width: 1400px) {
+  .gallery-card {
+    flex: 1 1 calc(25% - 1.5rem); /* 4 columns */
+    max-width: calc(25% - 1.5rem);
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .gallery-card {
+    flex: 1 1 calc(33.33% - 1.5rem); /* 3 columns */
+    max-width: calc(33.33% - 1.5rem);
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .gallery-card {
+    flex: 1 1 calc(50% - 1.5rem); /* 2 columns */
+    max-width: calc(50% - 1.5rem);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .gallery-card {
+    flex: 1 1 calc(50% - 1.5rem); /* ✅ Two columns on mobile */
+    max-width: calc(50% - 1.5rem);
+  }
+}
+
+/* === Load More Button === */
+.load-more-container {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.load-more-btn {
+  padding: 0.75rem 2rem;
+  background-color: #05438e;
+  color: #fff;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.load-more-btn:hover {
+  background-color: #032f66;
+}
+
+/* === Mobile Filter Spacing === */
+@media screen and (max-width: 768px) {
+  .gallery__filters {
+    gap: 0.75rem;
+  }
+
+  .filter-btn {
+    font-size: 0.9rem;
+    padding: 0.4rem 1rem;
+  }
+}
+
+/* === Empty / offline state === */
+.gallery__empty {
+  text-align: center;
+  color: #888;
+  font-size: 1rem;
+  padding: 3rem 1rem;
+}
+
+/* === Before / After Comparison Slider === */
+.ba-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  aspect-ratio: 4 / 3;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none; /* let pointer drag work on touch */
+
+  flex: 1 1 calc(33.33% - 1.5rem); /* 3 columns on large screens */
+  max-width: calc(33.33% - 1.5rem);
+}
+
+.ba-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.ba-img--before {
+  /* clip-path set inline from React based on slider position */
+  will-change: clip-path;
+}
+
+.ba-label {
+  position: absolute;
+  top: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.55);
+  border-radius: 20px;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.ba-label--before {
+  left: 0.75rem;
+}
+
+.ba-label--after {
+  right: 0.75rem;
+  background-color: rgba(5, 67, 142, 0.85);
+}
+
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: #fff;
+  transform: translateX(-50%);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #05438e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.ba-handle i {
+  margin: -6px; /* tighten the two arrows together */
+}
+
+.ba-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 1.5rem 1rem 0.75rem;
+  text-align: center;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  pointer-events: none;
+}
+
+/* Before/After responsive columns */
+@media screen and (max-width: 1100px) {
+  .ba-card {
+    flex: 1 1 calc(50% - 1.5rem); /* 2 columns */
+    max-width: calc(50% - 1.5rem);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .ba-card {
+    flex: 1 1 100%; /* 1 column on phones */
+    max-width: 100%;
+  }
+}
